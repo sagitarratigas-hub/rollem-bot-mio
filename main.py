@@ -9,7 +9,7 @@ from web import app
 intents = discord.Intents.default()
 intents.message_content = True
 
-client = discord.Client(intents=intents)
+client = discord.Client(intents=intents, status=discord.Status.online)
 tree = app_commands.CommandTree(client)
 
 rigged_rolls = {}
