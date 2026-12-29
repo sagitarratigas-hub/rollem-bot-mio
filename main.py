@@ -4,8 +4,6 @@ import secrets
 import discord
 from discord import app_commands
 
-from web import app
-
 intents = discord.Intents.default()
 intents.message_content = True
 
@@ -76,7 +74,9 @@ bot_ready = False
 async def on_ready():
     global bot_ready
     bot_ready = True
-    print(f'Bot conectado como {client.user}')
+    atividade = discord.Game(name="rollem.rocks|v2.11.5")
+    await client.change_presence(status=discord.Status.online, activity=atividade)
+    print(f"Bot online como {client.user} com status e comandos configurados!")
 
   atividade = discord.Game(name="rollem.rocks|v2.11.5")
   await client.change_presence(
@@ -263,14 +263,8 @@ async def on_message(message: discord.Message):
       ),
   )
 
-
-import asyncio
-
-def run_bot()
+if __name__ == "__main__":
+    import asyncio
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     loop.run_until_complete(client.start(os.getenv('DISCORD_TOKEN')))
-
-if __name__ == "__main__":
-    bot_thread = threading.Thread(target=run_bot)
-    bot_thread.start()
