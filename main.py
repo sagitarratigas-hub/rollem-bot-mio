@@ -4,6 +4,9 @@ import secrets
 import discord
 from discord import app_commands
 
+from flask import Flask
+from threading import Thread
+
 intents = discord.Intents.default()
 intents.message_content = True
 
@@ -264,4 +267,17 @@ if __name__ == "__main__":
     raise SystemExit(
         "Defina a variável de ambiente DISCORD_TOKEN antes de iniciar o bot."
     )
-  client.run(token)
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "Bot online"
+
+def run_web():
+    app.run(host='0.0.0.0', port=8080)
+
+def keep_alive():
+    t = Thread(target=run_web)
+    t.start()
+keep_alive()
+client.run(token)
