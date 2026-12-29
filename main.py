@@ -4,8 +4,7 @@ import secrets
 import discord
 from discord import app_commands
 
-from flask import Flask
-from threading import Thread
+from web import app
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -261,23 +260,11 @@ async def on_message(message: discord.Message):
   )
 
 
+def run_bot():
+    client.run(os.getenv('DISCORD_TOKEN'))
+
 if __name__ == "__main__":
-  token = os.getenv("DISCORD_TOKEN")
-  if not token:
-    raise SystemExit(
-        "Defina a variável de ambiente DISCORD_TOKEN antes de iniciar o bot."
-    )
-app = Flask('')
-
-@app.route('/')
-def home():
-    return "Bot online"
-
-def run_web():
-    app.run(host='0.0.0.0', port=8080)
-
-def keep_alive():
-    t = Thread(target=run_web)
-    t.start()
-keep_alive()
+    # Inicia el bot en un hilo para que no bloquee el proceso principal
+    bot_thread = threading.Thread(target=run_bot)
+    bot_thread.start()
 client.run(token)
