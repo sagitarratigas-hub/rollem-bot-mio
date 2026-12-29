@@ -70,9 +70,13 @@ def formatar_dado_rollem(valor: int, lados: int) -> str:
   return str(valor)
 
 
+bot_ready = False
+
 @client.event
 async def on_ready():
-  await tree.sync()
+    global bot_ready
+    bot_ready = True
+    print(f'Bot conectado como {client.user}')
 
   atividade = discord.Game(name="rollem.rocks|v2.11.5")
   await client.change_presence(
