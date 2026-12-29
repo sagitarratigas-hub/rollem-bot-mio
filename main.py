@@ -260,11 +260,13 @@ async def on_message(message: discord.Message):
   )
 
 
-def run_bot():
-    client.run(os.getenv('DISCORD_TOKEN'))
+import asyncio
+
+def run_bot()
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(client.start(os.getenv('DISCORD_TOKEN')))
 
 if __name__ == "__main__":
-    # Inicia el bot en un hilo para que no bloquee el proceso principal
     bot_thread = threading.Thread(target=run_bot)
     bot_thread.start()
-client.run(token)
